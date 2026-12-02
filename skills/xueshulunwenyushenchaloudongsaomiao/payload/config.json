@@ -1,0 +1,31 @@
+{
+  "skill_name": "学术稿件审查台",
+  "version": "1.0.0",
+  "description": "学术论文双轨审查：本地七维机械扫描 + 多视角专家会诊",
+  "supported_formats": [".docx", ".pdf", ".txt", ".md"],
+  "dependencies": ["python-docx", "pdfplumber", "chardet"],
+  "weights": {
+    "format_check": 0.10,
+    "authenticity_check": 0.25,
+    "feasibility_check": 0.15,
+    "fact_check": 0.15,
+    "ai_detect": 0.15,
+    "academic_norms": 0.10,
+    "journal_fit": 0.10
+  },
+  "thresholds": {
+    "excellent": 90,
+    "good": 75,
+    "pass": 60,
+    "needs_work": 40
+  },
+  "ai_detection": {
+    "filler_words_threshold": 8,
+    "cv_critical": 0.20,
+    "cv_warning": 0.35,
+    "concrete_detail_min_ratio": 0.5,
+    "adj_density_max": 1.5,
+    "transition_count_max": 5,
+    "precise_pct_max": 3
+  }
+}
